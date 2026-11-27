@@ -44,7 +44,7 @@
     <!-- Google Analytics: production hosts only -->
     <script src="./assets/analytics.js"></script>
 
-    <!-- Structured Data (JSON-LD); product list filled by main.js after data load -->
+    <!-- Structured Data (JSON-LD); pre-rendered by scripts/prerender_index.py, refreshed by main.js on data load / language change -->
     <script type="application/ld+json" id="structured-data">
     {
       "@context": "https://schema.org",
@@ -52,7 +52,7 @@
       "name": "Victor42的创造营地",
       "alternateName": "Victor42 Work Tools",
       "url": "https://victor42.work/",
-      "description": "Victor42的小玩意工具集合，包含歌单搬家、AI工具、Excel模板、ComfyUI工作流、PS脚本等实用工具，解决工作生活中的各种问题。",
+      "description": "Victor42的小玩意：我工作与生活中会遇到一些问题，有时自己动手做个工具就能满足需求，或许这些小玩意你也用得上。",
       "author": {
         "@type": "Person",
         "name": "Victor42",
@@ -68,7 +68,345 @@
       },
       "inLanguage": "zh-CN",
       "copyrightYear": "2011",
-      "dateModified": "2026-09-28"
+      "dateModified": "2026-09-28",
+      "mainEntity": {
+        "@type": "ItemList",
+        "name": "小玩意工具集合",
+        "description": "Victor42的小玩意：我工作与生活中会遇到一些问题，有时自己动手做个工具就能满足需求，或许这些小玩意你也用得上。",
+        "numberOfItems": 27,
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "小熊歌单搬家",
+              "description": "一款浏览器插件，轻松迁移歌单，在主流音乐平台间来去自如。",
+              "url": "https://playlist.victor42.work/",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web",
+              "image": "https://victor42.work/assets/images/%E5%B0%8F%E7%86%8A%E6%AD%8C%E5%8D%95%E6%90%AC%E5%AE%B6.webp"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "酒店对比助手",
+              "description": "提取携程酒店详情页信息，支持多酒店对比，一键导出 Excel。",
+              "url": "https://github.com/greenzorro/hotel-comparer",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web",
+              "image": "https://victor42.work/assets/images/%E9%85%92%E5%BA%97%E5%AF%B9%E6%AF%94%E5%8A%A9%E6%89%8B.webp"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Agent 记忆系统",
+              "description": "独立的可插拔式记忆系统，能在 Claude Code/Manus/Minimax/Jules 等多种 Agent 产品中加载，谁加载，谁就变成它。",
+              "url": "https://github.com/agent-vik/about-me",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web",
+              "image": "https://victor42.work/assets/images/Agent%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F.webp"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 4,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "AI任务管理系统",
+              "description": "个人需求管理系统，原生为AI Agent打造。存需求、排日程、记录产出，自动生成日历和仪表盘，跟AI聊着天就把活理清了。",
+              "url": "https://github.com/greenzorro/project-manager",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web",
+              "image": "https://victor42.work/assets/images/AI%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F.webp"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 5,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "谷歌 AI Studio 助手",
+              "description": "自动设置 Google AI Studio 的系统提示词，新对话自动填入，外加快捷键和字号大小设置。",
+              "url": "https://github.com/greenzorro/ai-studio-easy-use",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web",
+              "image": "https://victor42.work/assets/images/Google%20Al%20Studio%20Easy%20Use.webp"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 6,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "自动化AI插画生成系统",
+              "description": "一份详细的AI插画批量生成手册，包含模型训练、ComfyUI工作流、多维表、Python代码、Photoshop改图技巧等。",
+              "url": "https://qvokpfxqsh.feishu.cn/wiki/KJMgwMn0wiXeiqkFvHHcHFxAn8B?from=from_copylink",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web",
+              "image": "https://victor42.work/assets/images/%E8%87%AA%E5%8A%A8%E5%8C%96AI%E6%8F%92%E7%94%BB%E7%94%9F%E6%88%90%E7%B3%BB%E7%BB%9F.webp"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 7,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Agent Skills",
+              "description": "给 AI Agent 用的能力包：读诗、任务交接、文件处理等。每个 skill 有独立安装页，把链接丢给你的 AI 即可安装。",
+              "url": "https://skills.victor42.work/",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 8,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "LLM价格可视化",
+              "description": "选模型时总要翻一堆官方定价页，干脆自己画了张图：输入输出左右对比，缓存折扣一眼可见，比对着表格看数字想象直观多了。",
+              "url": "https://llm-price.victor42.work/",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 9,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Excel模板",
+              "description": "自制一些Excel模板，用于计算出门时间、医院排队、家庭现金流等，会持续补充新品。毕竟，我可是Excel狂魔啊。",
+              "url": "https://qvokpfxqsh.feishu.cn/wiki/G8OywdlWji0H31kJ0KwciaJ8nAd",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 10,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "旅行攻略集",
+              "description": "历次旅行前做的详细攻略文档、旅行归来的长篇游记，以及制作旅行攻略的方法论。",
+              "url": "https://travel.victor42.work/",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 11,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "旅行相册",
+              "description": "从历年游记中整理旅行照片，按旅程浏览图集与图片说明，也支持瀑布流和大图查看。",
+              "url": "https://album.victor42.work/",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 12,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "全球电源插座指南",
+              "description": "出国旅行规划过程中，了解到了世界各地插座的不同标准，顺手做了个科普网站，方便有国际旅行计划的朋友参考。",
+              "url": "https://world-plugs.victor42.work/",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 13,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "编辑器MD图文混排助手",
+              "description": "在封闭富文本编辑器中手动上传图片后，把 Markdown 按图片间隙切成文字段，再用快捷键依次插到图片中间，完成全文录入。",
+              "url": "https://github.com/greenzorro/closed-editor-bridge",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 14,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "违禁词替换工具",
+              "description": "社交媒体发布利器，智能替换文本中的违禁词，避免限流。",
+              "url": "https://phrase-replacer.victor42.work/",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 15,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "UI画布尺寸计算器",
+              "description": "面对陌生的设备，帮你解决\"画布该设成多大\"的问题。",
+              "url": "https://ui-size.victor42.work/",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 16,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Google Apps Script工具集",
+              "description": "自用的 Google Apps Script 工具集：日历监控、邮件归档、文件清理、表格操作等，还附带一套完整的RSS每日新闻采集和AI总结系统。",
+              "url": "https://github.com/greenzorro/google-apps-scripts",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 17,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "自用软件一键安装系统",
+              "description": "像技术人员一样装软件。拿到新电脑，打开黑漆漆的命令行，一行命令，回车，自用软件库就咔咔装好了。可自主维护和自动生成软件清单，作为长期资产。",
+              "url": "https://github.com/greenzorro/my-handy-tools",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 18,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "Excel+PS批量自动出图",
+              "description": "结合Excel的数据处理能力和PS灵活的图片编辑，用Python作为桥梁，从Excel取内容，填到PS的模板文件里，快速全自动生成大量图片。",
+              "url": "https://github.com/greenzorro/excel-ps-batch-export",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 19,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "浏览器脚本一键打包成插件",
+              "description": "把浏览器脚本打包成浏览器扩展，充分利用应用市场的分发能力，让脚本安装和使用更方便。",
+              "url": "https://github.com/greenzorro/browser-script-to-extension",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 20,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "ComfyUI 万能工作流",
+              "description": "自制的ComfyUI工作流，日常工作首选，文生图、图像混合、风格迁移、风格探索、局部重绘、扩图、重新打光都能胜任。",
+              "url": "https://github.com/greenzorro/comfyui-workflow-versatile",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 21,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "ComfyUI upscale 工作流",
+              "description": "能把小图高清放大的ComfyUI工作流，利用AI想象出模糊图像中的缺失细节。",
+              "url": "https://github.com/greenzorro/comfyui-workflow-upscaler",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 22,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "瓴羊刷题助手",
+              "description": "在瓴羊认证考个证，发现它模拟考只保留最近5次考试记录。做了个脚本，考完可以把全部答题记录导出成表格，便于分析错题和制作错题集。",
+              "url": "https://github.com/greenzorro/ly-certification",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 23,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "PS单页转骑马钉脚本",
+              "description": "可以把独立设计的一系列单页转成骑马钉双页。它能找到对应的每两张单页，按印刷所需顺序拼合起来。并可以方便地进一步转成单个PDF文件。",
+              "url": "https://github.com/greenzorro/saddle-stitch-helper",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 24,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "康托对角线互动展",
+              "description": "博物馆级互动展品：六个展厅，从伽利略悖论到康托对角线证明，亲手发现无穷不止一种。",
+              "url": "https://uncountable.victor42.work/",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 25,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "蒲丰投针实验",
+              "description": "不画圆也可以得出圆周率？这是个很有意思的数学和统计学问题。写了一个小程序模拟实验过程，亲自验证了一下。",
+              "url": "https://greenzorro.github.io/find-out-pi",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 26,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "混沌系统实验",
+              "description": "混沌是一种神秘却常见的现象，大量的无序中竟然能涌现出秩序。我对此深深着迷，自己动手做了一个小实验。",
+              "url": "https://greenzorro.github.io/chaos",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          },
+          {
+            "@type": "ListItem",
+            "position": 27,
+            "item": {
+              "@type": "SoftwareApplication",
+              "name": "前端练习本",
+              "description": "我是个IE6时代的上古前端，把一些用到过的效果与技巧集中起来，分类整理，供自己学习练习用。代码混乱，略邋遢，请慎入~",
+              "url": "https://greenzorro.github.io/demo/",
+              "applicationCategory": "WebApplication",
+              "operatingSystem": "Web"
+            }
+          }
+        ]
+      }
     }
     </script>
 
@@ -118,19 +456,273 @@
         <main id="content" style="display: none;">
             <div class="main-layout">
                 <aside class="profile-section" id="profile-section" itemscope itemtype="https://schema.org/Person">
+                    <div class="profile-avatar"><img src="assets/images/pale-blue-dot.jpg" alt="Victor42头像" loading="lazy" itemprop="image"></div>
+                    <div class="profile-name" itemprop="name">Victor42</div>
+                    <div class="profile-bio" itemprop="description">科学、纪录片、博物馆爱好者；Excel狂魔；蹩脚开发者；UI/UX设计师；生活观察者</div>
+                    <a href="https://victor42.eth.limo/" target="_blank" rel="noopener noreferrer" class="profile-button" itemprop="url">个人博客 →</a>
                 </aside>
 
                 <section class="products-section">
                     <header class="description-card">
-                        <p id="description"></p>
+                        <p id="description">Victor42的小玩意：我工作与生活中会遇到一些问题，有时自己动手做个工具就能满足需求，或许这些小玩意你也用得上。</p>
                     </header>
+                    <!-- 静态预渲染卡片：供无 JS 环境与搜索引擎抓取；main.js 加载 data.json 后 replaceChildren 重绘 -->
                     <div class="products-grid" id="products-grid" itemscope itemtype="https://schema.org/ItemList">
+                        <a class="product-card large-card" href="https://playlist.victor42.work/" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 小熊歌单搬家: 一款浏览器插件，轻松迁移歌单，在主流音乐平台间来去自如。">
+                            <div class="product-image"><img src="assets/images/%E5%B0%8F%E7%86%8A%E6%AD%8C%E5%8D%95%E6%90%AC%E5%AE%B6.webp" alt="小熊歌单搬家 - 一款浏览器插件，轻松迁移歌单，在主流音乐平台间来去自如。" loading="lazy" itemprop="image"></div>
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🎵</div>
+                                <h3 class="product-name" itemprop="name">小熊歌单搬家</h3>
+                                <p class="product-description" itemprop="description">一款浏览器插件，轻松迁移歌单，在主流音乐平台间来去自如。</p>
+                                <meta itemprop="url" content="https://playlist.victor42.work/">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card large-card" href="https://github.com/greenzorro/hotel-comparer" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 酒店对比助手: 提取携程酒店详情页信息，支持多酒店对比，一键导出 Excel。">
+                            <div class="product-image"><img src="assets/images/%E9%85%92%E5%BA%97%E5%AF%B9%E6%AF%94%E5%8A%A9%E6%89%8B.webp" alt="酒店对比助手 - 提取携程酒店详情页信息，支持多酒店对比，一键导出 Excel。" loading="lazy" itemprop="image"></div>
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🏨</div>
+                                <h3 class="product-name" itemprop="name">酒店对比助手</h3>
+                                <p class="product-description" itemprop="description">提取携程酒店详情页信息，支持多酒店对比，一键导出 Excel。</p>
+                                <meta itemprop="url" content="https://github.com/greenzorro/hotel-comparer">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card large-card" href="https://github.com/agent-vik/about-me" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 Agent 记忆系统: 独立的可插拔式记忆系统，能在 Claude Code/Manus/Minimax/Jules 等多种 Agent 产品中加载，谁加载，谁就变成它。">
+                            <div class="product-image"><img src="assets/images/Agent%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F.webp" alt="Agent 记忆系统 - 独立的可插拔式记忆系统，能在 Claude Code/Manus/Minimax/Jules 等多种 Agent 产品中加载，谁加载，谁就变成它。" loading="lazy" itemprop="image"></div>
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🌖</div>
+                                <h3 class="product-name" itemprop="name">Agent 记忆系统</h3>
+                                <p class="product-description" itemprop="description">独立的可插拔式记忆系统，能在 Claude Code/Manus/Minimax/Jules 等多种 Agent 产品中加载，谁加载，谁就变成它。</p>
+                                <meta itemprop="url" content="https://github.com/agent-vik/about-me">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card large-card" href="https://github.com/greenzorro/project-manager" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 AI任务管理系统: 个人需求管理系统，原生为AI Agent打造。存需求、排日程、记录产出，自动生成日历和仪表盘，跟AI聊着天就把活理清了。">
+                            <div class="product-image"><img src="assets/images/AI%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F.webp" alt="AI任务管理系统 - 个人需求管理系统，原生为AI Agent打造。存需求、排日程、记录产出，自动生成日历和仪表盘，跟AI聊着天就把活理清了。" loading="lazy" itemprop="image"></div>
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">✅</div>
+                                <h3 class="product-name" itemprop="name">AI任务管理系统</h3>
+                                <p class="product-description" itemprop="description">个人需求管理系统，原生为AI Agent打造。存需求、排日程、记录产出，自动生成日历和仪表盘，跟AI聊着天就把活理清了。</p>
+                                <meta itemprop="url" content="https://github.com/greenzorro/project-manager">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card large-card" href="https://github.com/greenzorro/ai-studio-easy-use" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 谷歌 AI Studio 助手: 自动设置 Google AI Studio 的系统提示词，新对话自动填入，外加快捷键和字号大小设置。">
+                            <div class="product-image"><img src="assets/images/Google%20Al%20Studio%20Easy%20Use.webp" alt="谷歌 AI Studio 助手 - 自动设置 Google AI Studio 的系统提示词，新对话自动填入，外加快捷键和字号大小设置。" loading="lazy" itemprop="image"></div>
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">📄</div>
+                                <h3 class="product-name" itemprop="name">谷歌 AI Studio 助手</h3>
+                                <p class="product-description" itemprop="description">自动设置 Google AI Studio 的系统提示词，新对话自动填入，外加快捷键和字号大小设置。</p>
+                                <meta itemprop="url" content="https://github.com/greenzorro/ai-studio-easy-use">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card large-card" href="https://qvokpfxqsh.feishu.cn/wiki/KJMgwMn0wiXeiqkFvHHcHFxAn8B?from=from_copylink" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 自动化AI插画生成系统: 一份详细的AI插画批量生成手册，包含模型训练、ComfyUI工作流、多维表、Python代码、Photoshop改图技巧等。">
+                            <div class="product-image"><img src="assets/images/%E8%87%AA%E5%8A%A8%E5%8C%96AI%E6%8F%92%E7%94%BB%E7%94%9F%E6%88%90%E7%B3%BB%E7%BB%9F.webp" alt="自动化AI插画生成系统 - 一份详细的AI插画批量生成手册，包含模型训练、ComfyUI工作流、多维表、Python代码、Photoshop改图技巧等。" loading="lazy" itemprop="image"></div>
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🎨</div>
+                                <h3 class="product-name" itemprop="name">自动化AI插画生成系统</h3>
+                                <p class="product-description" itemprop="description">一份详细的AI插画批量生成手册，包含模型训练、ComfyUI工作流、多维表、Python代码、Photoshop改图技巧等。</p>
+                                <meta itemprop="url" content="https://qvokpfxqsh.feishu.cn/wiki/KJMgwMn0wiXeiqkFvHHcHFxAn8B?from=from_copylink">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://skills.victor42.work/" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 Agent Skills: 给 AI Agent 用的能力包：读诗、任务交接、文件处理等。每个 skill 有独立安装页，把链接丢给你的 AI 即可安装。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🧩</div>
+                                <h3 class="product-name" itemprop="name">Agent Skills</h3>
+                                <p class="product-description" itemprop="description">给 AI Agent 用的能力包：读诗、任务交接、文件处理等。每个 skill 有独立安装页，把链接丢给你的 AI 即可安装。</p>
+                                <meta itemprop="url" content="https://skills.victor42.work/">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://llm-price.victor42.work/" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 LLM价格可视化: 选模型时总要翻一堆官方定价页，干脆自己画了张图：输入输出左右对比，缓存折扣一眼可见，比对着表格看数字想象直观多了。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">💰</div>
+                                <h3 class="product-name" itemprop="name">LLM价格可视化</h3>
+                                <p class="product-description" itemprop="description">选模型时总要翻一堆官方定价页，干脆自己画了张图：输入输出左右对比，缓存折扣一眼可见，比对着表格看数字想象直观多了。</p>
+                                <meta itemprop="url" content="https://llm-price.victor42.work/">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://qvokpfxqsh.feishu.cn/wiki/G8OywdlWji0H31kJ0KwciaJ8nAd" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 Excel模板: 自制一些Excel模板，用于计算出门时间、医院排队、家庭现金流等，会持续补充新品。毕竟，我可是Excel狂魔啊。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">📊</div>
+                                <h3 class="product-name" itemprop="name">Excel模板</h3>
+                                <p class="product-description" itemprop="description">自制一些Excel模板，用于计算出门时间、医院排队、家庭现金流等，会持续补充新品。毕竟，我可是Excel狂魔啊。</p>
+                                <meta itemprop="url" content="https://qvokpfxqsh.feishu.cn/wiki/G8OywdlWji0H31kJ0KwciaJ8nAd">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://travel.victor42.work/" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 旅行攻略集: 历次旅行前做的详细攻略文档、旅行归来的长篇游记，以及制作旅行攻略的方法论。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">✈️</div>
+                                <h3 class="product-name" itemprop="name">旅行攻略集</h3>
+                                <p class="product-description" itemprop="description">历次旅行前做的详细攻略文档、旅行归来的长篇游记，以及制作旅行攻略的方法论。</p>
+                                <meta itemprop="url" content="https://travel.victor42.work/">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://album.victor42.work/" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 旅行相册: 从历年游记中整理旅行照片，按旅程浏览图集与图片说明，也支持瀑布流和大图查看。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">📷</div>
+                                <h3 class="product-name" itemprop="name">旅行相册</h3>
+                                <p class="product-description" itemprop="description">从历年游记中整理旅行照片，按旅程浏览图集与图片说明，也支持瀑布流和大图查看。</p>
+                                <meta itemprop="url" content="https://album.victor42.work/">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://world-plugs.victor42.work/" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 全球电源插座指南: 出国旅行规划过程中，了解到了世界各地插座的不同标准，顺手做了个科普网站，方便有国际旅行计划的朋友参考。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🔌</div>
+                                <h3 class="product-name" itemprop="name">全球电源插座指南</h3>
+                                <p class="product-description" itemprop="description">出国旅行规划过程中，了解到了世界各地插座的不同标准，顺手做了个科普网站，方便有国际旅行计划的朋友参考。</p>
+                                <meta itemprop="url" content="https://world-plugs.victor42.work/">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://github.com/greenzorro/closed-editor-bridge" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 编辑器MD图文混排助手: 在封闭富文本编辑器中手动上传图片后，把 Markdown 按图片间隙切成文字段，再用快捷键依次插到图片中间，完成全文录入。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">📝</div>
+                                <h3 class="product-name" itemprop="name">编辑器MD图文混排助手</h3>
+                                <p class="product-description" itemprop="description">在封闭富文本编辑器中手动上传图片后，把 Markdown 按图片间隙切成文字段，再用快捷键依次插到图片中间，完成全文录入。</p>
+                                <meta itemprop="url" content="https://github.com/greenzorro/closed-editor-bridge">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://phrase-replacer.victor42.work/" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 违禁词替换工具: 社交媒体发布利器，智能替换文本中的违禁词，避免限流。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🚫</div>
+                                <h3 class="product-name" itemprop="name">违禁词替换工具</h3>
+                                <p class="product-description" itemprop="description">社交媒体发布利器，智能替换文本中的违禁词，避免限流。</p>
+                                <meta itemprop="url" content="https://phrase-replacer.victor42.work/">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://ui-size.victor42.work/" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 UI画布尺寸计算器: 面对陌生的设备，帮你解决&quot;画布该设成多大&quot;的问题。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">📐</div>
+                                <h3 class="product-name" itemprop="name">UI画布尺寸计算器</h3>
+                                <p class="product-description" itemprop="description">面对陌生的设备，帮你解决&quot;画布该设成多大&quot;的问题。</p>
+                                <meta itemprop="url" content="https://ui-size.victor42.work/">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://github.com/greenzorro/google-apps-scripts" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 Google Apps Script工具集: 自用的 Google Apps Script 工具集：日历监控、邮件归档、文件清理、表格操作等，还附带一套完整的RSS每日新闻采集和AI总结系统。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">📜</div>
+                                <h3 class="product-name" itemprop="name">Google Apps Script工具集</h3>
+                                <p class="product-description" itemprop="description">自用的 Google Apps Script 工具集：日历监控、邮件归档、文件清理、表格操作等，还附带一套完整的RSS每日新闻采集和AI总结系统。</p>
+                                <meta itemprop="url" content="https://github.com/greenzorro/google-apps-scripts">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://github.com/greenzorro/my-handy-tools" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 自用软件一键安装系统: 像技术人员一样装软件。拿到新电脑，打开黑漆漆的命令行，一行命令，回车，自用软件库就咔咔装好了。可自主维护和自动生成软件清单，作为长期资产。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🛠️</div>
+                                <h3 class="product-name" itemprop="name">自用软件一键安装系统</h3>
+                                <p class="product-description" itemprop="description">像技术人员一样装软件。拿到新电脑，打开黑漆漆的命令行，一行命令，回车，自用软件库就咔咔装好了。可自主维护和自动生成软件清单，作为长期资产。</p>
+                                <meta itemprop="url" content="https://github.com/greenzorro/my-handy-tools">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://github.com/greenzorro/excel-ps-batch-export" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 Excel+PS批量自动出图: 结合Excel的数据处理能力和PS灵活的图片编辑，用Python作为桥梁，从Excel取内容，填到PS的模板文件里，快速全自动生成大量图片。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🏭</div>
+                                <h3 class="product-name" itemprop="name">Excel+PS批量自动出图</h3>
+                                <p class="product-description" itemprop="description">结合Excel的数据处理能力和PS灵活的图片编辑，用Python作为桥梁，从Excel取内容，填到PS的模板文件里，快速全自动生成大量图片。</p>
+                                <meta itemprop="url" content="https://github.com/greenzorro/excel-ps-batch-export">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://github.com/greenzorro/browser-script-to-extension" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 浏览器脚本一键打包成插件: 把浏览器脚本打包成浏览器扩展，充分利用应用市场的分发能力，让脚本安装和使用更方便。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">📦</div>
+                                <h3 class="product-name" itemprop="name">浏览器脚本一键打包成插件</h3>
+                                <p class="product-description" itemprop="description">把浏览器脚本打包成浏览器扩展，充分利用应用市场的分发能力，让脚本安装和使用更方便。</p>
+                                <meta itemprop="url" content="https://github.com/greenzorro/browser-script-to-extension">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://github.com/greenzorro/comfyui-workflow-versatile" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 ComfyUI 万能工作流: 自制的ComfyUI工作流，日常工作首选，文生图、图像混合、风格迁移、风格探索、局部重绘、扩图、重新打光都能胜任。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🔮</div>
+                                <h3 class="product-name" itemprop="name">ComfyUI 万能工作流</h3>
+                                <p class="product-description" itemprop="description">自制的ComfyUI工作流，日常工作首选，文生图、图像混合、风格迁移、风格探索、局部重绘、扩图、重新打光都能胜任。</p>
+                                <meta itemprop="url" content="https://github.com/greenzorro/comfyui-workflow-versatile">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://github.com/greenzorro/comfyui-workflow-upscaler" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 ComfyUI upscale 工作流: 能把小图高清放大的ComfyUI工作流，利用AI想象出模糊图像中的缺失细节。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🔍</div>
+                                <h3 class="product-name" itemprop="name">ComfyUI upscale 工作流</h3>
+                                <p class="product-description" itemprop="description">能把小图高清放大的ComfyUI工作流，利用AI想象出模糊图像中的缺失细节。</p>
+                                <meta itemprop="url" content="https://github.com/greenzorro/comfyui-workflow-upscaler">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://github.com/greenzorro/ly-certification" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 瓴羊刷题助手: 在瓴羊认证考个证，发现它模拟考只保留最近5次考试记录。做了个脚本，考完可以把全部答题记录导出成表格，便于分析错题和制作错题集。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🐐</div>
+                                <h3 class="product-name" itemprop="name">瓴羊刷题助手</h3>
+                                <p class="product-description" itemprop="description">在瓴羊认证考个证，发现它模拟考只保留最近5次考试记录。做了个脚本，考完可以把全部答题记录导出成表格，便于分析错题和制作错题集。</p>
+                                <meta itemprop="url" content="https://github.com/greenzorro/ly-certification">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://github.com/greenzorro/saddle-stitch-helper" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 PS单页转骑马钉脚本: 可以把独立设计的一系列单页转成骑马钉双页。它能找到对应的每两张单页，按印刷所需顺序拼合起来。并可以方便地进一步转成单个PDF文件。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">📖</div>
+                                <h3 class="product-name" itemprop="name">PS单页转骑马钉脚本</h3>
+                                <p class="product-description" itemprop="description">可以把独立设计的一系列单页转成骑马钉双页。它能找到对应的每两张单页，按印刷所需顺序拼合起来。并可以方便地进一步转成单个PDF文件。</p>
+                                <meta itemprop="url" content="https://github.com/greenzorro/saddle-stitch-helper">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://uncountable.victor42.work/" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 康托对角线互动展: 博物馆级互动展品：六个展厅，从伽利略悖论到康托对角线证明，亲手发现无穷不止一种。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">♾️</div>
+                                <h3 class="product-name" itemprop="name">康托对角线互动展</h3>
+                                <p class="product-description" itemprop="description">博物馆级互动展品：六个展厅，从伽利略悖论到康托对角线证明，亲手发现无穷不止一种。</p>
+                                <meta itemprop="url" content="https://uncountable.victor42.work/">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://greenzorro.github.io/find-out-pi" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 蒲丰投针实验: 不画圆也可以得出圆周率？这是个很有意思的数学和统计学问题。写了一个小程序模拟实验过程，亲自验证了一下。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🧮</div>
+                                <h3 class="product-name" itemprop="name">蒲丰投针实验</h3>
+                                <p class="product-description" itemprop="description">不画圆也可以得出圆周率？这是个很有意思的数学和统计学问题。写了一个小程序模拟实验过程，亲自验证了一下。</p>
+                                <meta itemprop="url" content="https://greenzorro.github.io/find-out-pi">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://greenzorro.github.io/chaos" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 混沌系统实验: 混沌是一种神秘却常见的现象，大量的无序中竟然能涌现出秩序。我对此深深着迷，自己动手做了一个小实验。">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🧪</div>
+                                <h3 class="product-name" itemprop="name">混沌系统实验</h3>
+                                <p class="product-description" itemprop="description">混沌是一种神秘却常见的现象，大量的无序中竟然能涌现出秩序。我对此深深着迷，自己动手做了一个小实验。</p>
+                                <meta itemprop="url" content="https://greenzorro.github.io/chaos">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
+                        <a class="product-card small-card" href="https://greenzorro.github.io/demo/" target="_blank" rel="noopener noreferrer" itemscope="" itemtype="https://schema.org/SoftwareApplication" itemprop="itemListElement" aria-label="访问 前端练习本: 我是个IE6时代的上古前端，把一些用到过的效果与技巧集中起来，分类整理，供自己学习练习用。代码混乱，略邋遢，请慎入~">
+                            <div class="product-content">
+                                <div class="product-emoji" aria-hidden="true">🪚</div>
+                                <h3 class="product-name" itemprop="name">前端练习本</h3>
+                                <p class="product-description" itemprop="description">我是个IE6时代的上古前端，把一些用到过的效果与技巧集中起来，分类整理，供自己学习练习用。代码混乱，略邋遢，请慎入~</p>
+                                <meta itemprop="url" content="https://greenzorro.github.io/demo/">
+                                <meta itemprop="applicationCategory" content="WebApplication">
+                            </div>
+                        </a>
                     </div>
                 </section>
             </div>
 
             <footer class="footer">
-                <p id="footer-text">Created by Victor42 & Vik | Code</p>
+                <p id="footer-text">Created by <a href="https://victor42.work/" target="_blank" rel="noopener noreferrer">Victor42</a> &amp; <a href="https://github.com/agent-vik/about-me" target="_blank" rel="noopener noreferrer">Vik</a> | <a href="https://github.com/greenzorro/victor42-work" target="_blank" rel="noopener noreferrer">Code</a></p>
             </footer>
         </main>
     </div>
@@ -138,5 +730,6 @@
     <script src="assets/background_light.js?v=20260806"></script>
     <script src="assets/background_dark.js?v=20260806b"></script>
     <script src="assets/main.js?v=20260928"></script>
+    <noscript><style>#content{display:block!important}#loading{display:none!important}</style></noscript>
     </body>
 </html>

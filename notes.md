@@ -12,7 +12,7 @@
 
 ### 2.1 技术栈
 
-- **HTML5**：页面壳、SEO meta、JSON-LD 占位、背景 `<canvas>`
+- **HTML5**：页面壳、SEO meta、静态预渲染卡片与 JSON-LD、背景 `<canvas>`
 - **CSS3**：响应式 Grid、CSS 变量主题、`:focus-visible`
 - **JavaScript (ES6)**：`fetch` 加载数据、DOM 渲染、语言/主题
 - **JSON**：`data.json` 为唯一内容源（文案双语）
@@ -32,7 +32,8 @@ victor42-work/
 │   ├── style.css       # 布局与主题样式
 │   └── images/         # 头像、封面、favicon
 ├── scripts/
-│   └── generate_sitemap.py  # 从 data.json 生成 sitemap.xml
+│   ├── generate_sitemap.py  # 从 data.json 生成 sitemap.xml
+│   └── prerender_index.py   # 从 data.json 静态预渲染 index.html（卡片与 JSON-LD）
 ├── sitemap.xml         # 仅本域可索引 URL（脚本生成）
 ├── robots.txt
 ├── notes.md            # 本备忘录
@@ -179,7 +180,8 @@ victor42-work/
 
 - Meta：description、keywords、robots、canonical
 - Open Graph / Twitter Card（图片为绝对 URL）
-- JSON-LD：`#structured-data` 壳在 HTML，产品列表由 `updateStructuredData` 写入
+- JSON-LD：`#structured-data` 内嵌完整 `mainEntity` (`ItemList`)，加载 `data.json` 后由 `updateStructuredData` 按当前语言刷新
+- 静态预渲染：`index.html` 内预置默认中文版的个人资料、全量产品卡片、页脚外链及 `<noscript>` 显示回退，供不执行 JS 的爬虫直接读取；`main.js` 加载 `data.json` 后通过 `replaceChildren()` 接管重绘
 - 语义标签：`main` / `aside` / `section`；卡片 `aria-label`、图片 `alt`
 
 语言切换是**到站后的 UX**，不是多语言 SEO 工程：无独立英文 URL、无 hreflang。默认与爬虫首屏以中文 meta 为准。
@@ -205,8 +207,9 @@ python3 scripts/generate_sitemap.py
 
 1. 在 `data.json` 追加条目（中英文案、`url`，可选 `image`）
 2. 运行 `python3 scripts/generate_sitemap.py` 刷新 `sitemap.xml`
-3. 更新 `main.js` 的 `DATA_URL` 与 `SITE_DATE_MODIFIED`，以及 `index.html` 内 JSON-LD `dateModified`、CSS/JS 的 `?v=`
-4. 若新增封面图，放入 `assets/images/`
+3. 运行 `python3 scripts/prerender_index.py --bump-date` 刷新 `index.html` 静态卡片与 JSON-LD
+4. 更新 `main.js` 的 `DATA_URL` 与 `SITE_DATE_MODIFIED`，以及 CSS/JS 的 `?v=`
+5. 若新增封面图，放入 `assets/images/`
 
 ### 5.3 robots.txt
 
