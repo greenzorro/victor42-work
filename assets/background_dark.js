@@ -1,6 +1,4 @@
 /*
- * File: background_dark.js
- * Project: victor42-work (portable)
  * Description: Oblique spiral galaxy — continuous disk texture and particles.
  *
  * Pipeline:

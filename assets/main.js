@@ -1,6 +1,4 @@
 /*
- * File: main.js
- * Project: victor42-work
  * Author: Victor Cheng
  * Email: hi@victor42.work
  * Description: Product showcase — data-driven render, bilingual UI, themed backgrounds

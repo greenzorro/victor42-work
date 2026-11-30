@@ -1,6 +1,4 @@
 /*
- * File: background_light.js
- * Project: victor42-work (portable)
  * Description: Soft, layered leaf shadows for light surfaces.
  *
  * Pipeline:
