@@ -27,8 +27,8 @@ victor42-work/
 ├── data.json           # 标题 / 简介 / 作品列表（中英）
 ├── assets/
 │   ├── main.js         # 加载、渲染、语言、主题
-│   ├── background_light.js # 可移植树影背景（LeafShadowBackground）
-│   ├── background_dark.js # 可移植星云背景（StarfieldBackground）
+│   ├── background-light.js # 可移植树影背景（LeafShadowBackground）
+│   ├── background-dark.js # 可移植星云背景（StarfieldBackground）
 │   ├── style.css       # 布局与主题样式
 │   └── images/         # 头像、封面、favicon
 ├── scripts/
@@ -87,7 +87,7 @@ victor42-work/
 
 #### 3.4.2 浅色背景：树影
 
-- **模块与 API**：`assets/background_light.js` 暴露 `LeafShadowBackground.init / prepare / start / stop / isRunning / destroy`
+- **模块与 API**：`assets/background-light.js` 暴露 `LeafShadowBackground.init / prepare / start / stop / isRunning / destroy`
 - **枝叶生成**：树影由 `prepare()` / `start()` 按需生成，并在模块生命周期内复用固定纹理；固定随机种子确保远、中、近三层枝叶轮廓稳定。疏密由角点距离、外弧距离、低频斑块噪声和三层共享的高频微型漏光场共同决定；微型漏光场会降低局部叶片数量，形成小型稀疏区。每层包含 5 根可见主枝，分别对应 5 个独立扇形运动区；每根主枝的后 20% 与末端都有随枝条同步运动的专属叶团，摇曳时不会从树冠中露出光秃枝梢
 - **投影与合成**：远、中、近层分别使用 22、12.5、6.5 px 的半影尺度，紧凑软核心兼顾平坦内部和柔和边缘。所有枝叶区域先合成为一张不透明遮挡蒙版，再统一着色一次，重叠叶片不会重复加深；仅轮廓半影保留明暗过渡。投影默认沿页面垂直方向拉伸 1.40 倍，以表现斜入射光造成的形变；拉伸方向固定于页面，不随枝组旋转。上边和左边另有 16% 纹理出血区，避免摇曳时露出直角边界
 - **动态**：所有运动区共享由长、中、短周期和高频扰动四个非整数倍波形叠加成的风力，默认风力倍率为 1.35。风力以 0–1.60 s 的时差到达不同枝组和景深层，使形变顶点与回弹起点错开，同时保持总体风向一致；各区域再以略有差异的刚度和近临界阻尼响应。首次进入可动画态时，模拟时钟若仍为 0 则按种子跳到约 2–7 s，并将各组弹簧位移与速度直接对齐到当时风场（含时差与相位），首帧即处于错相摆动；风力没有短周期重复，减弱后枝条回到中性位置，默认 24 FPS
@@ -110,7 +110,7 @@ victor42-work/
 
 #### 3.4.3 深色背景：星系
 
-- **模块与 API**：`assets/background_dark.js` 暴露 `StarfieldBackground.init / prepare / prepareAsync / start / stop / isRunning / destroy`
+- **模块与 API**：`assets/background-dark.js` 暴露 `StarfieldBackground.init / prepare / prepareAsync / start / stop / isRunning / destroy`
 - **渲染管线**：
   1. 预渲染 face-on 连续密度场，包括旋臂、尘带压暗与色阶
   2. 多级缩小、放大与柔化，形成连续星云体
@@ -220,8 +220,8 @@ python3 scripts/generate_sitemap.py
 - **空白 / 加载失败**：Network 看 `data.json` 是否 200；校验 JSON 语法；确认 `DATA_URL` 版本路径
 - **主题不切换**：Application → Local Storage 的 `theme`；控制台报错
 - **语言不切换**：`language` 与 URL `lang`；`data.json` 是否缺 `en` 字段（会回退中文）
-- **树影不显示**：是否 light；`background_light.js` 是否先于 `main.js` 加载；`#light-background-canvas` 是否存在；控制台是否有脚本错误
-- **星云不显示**：是否 dark；系统是否「减少动态效果」；`background_dark.js` 是否先于 `main.js` 加载；控制台是否有脚本错误
+- **树影不显示**：是否 light；`background-light.js` 是否先于 `main.js` 加载；`#light-background-canvas` 是否存在；控制台是否有脚本错误
+- **星云不显示**：是否 dark；系统是否「减少动态效果」；`background-dark.js` 是否先于 `main.js` 加载；控制台是否有脚本错误
 - **分享图不对**：OG/Twitter 图片必须使用 `victor42.work` 下的绝对 URL
 - **缓存旧列表**：硬刷新；检查 `data.json?v=` 是否已 bump
 
