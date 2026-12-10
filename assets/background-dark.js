@@ -4,9 +4,9 @@
  * Pipeline:
  *  1) Pre-render face-on continuous density field (arms, dust cutouts, color)
  *  2) Soft multi-pass blur (nebula body, not particle beads)
- *  3) Bake static sky and field-star glow sprites for reuse
- *  4) Each frame: blit sky, draw disk slices with tilt squash + live bulge bloom
- *  5) Overlay 3D-projected star particles (depth-sorted every few frames)
+ *  3) Bake static sky, glow/star sprites, and dual-layer bulge cache (base + bloom)
+ *  4) Each frame: blit sky, draw disk slices with tilt squash + cached bulge layers
+ *  5) Overlay 3D-projected star sprites (depth-sorted every few frames)
  *
  * Dynamics: CCW disk spin; trailing log spirals θ = -ln(r)/b.
  * API: StarfieldBackground.init / prepare / prepareAsync / start / stop / isRunning / destroy
@@ -15,9 +15,9 @@
     'use strict';
 
     const DEFAULTS = {
-        targetFps: 30,
+        targetFps: 20,
         rotationPeriodSec: 300,
-        dprCap: 1.5,
+        dprCap: 1.0,
         textureSize: 480,
         particleCount: 4800,
         fieldStarCount: 1600,
@@ -93,6 +93,18 @@
     });
 
     const GLOW_SPRITE_RADII = [10, 20, 35, 50, 70, 100];
+    const PARTICLE_GLOW_SIZE = 64;
+    const PARTICLE_GLOW_RADIUS = 30;
+    const STAR_SPRITE_SIZE = 16;
+    const STAR_SPRITE_RADIUS = 6.5;
+    const STAR_SPRITE_COLORS = [
+        'rgb(255, 232, 195)',
+        'rgb(175, 198, 255)',
+        'rgb(245, 222, 205)',
+        'rgb(190, 195, 245)',
+        'rgb(145, 155, 205)'
+    ];
+    const BULGE_CACHE_SCALE = 0.5;
     const SORT_EVERY_N_FRAMES = 3;
     const ASSET_REBUILD_AREA_RATIO = 0.15;
 
@@ -110,6 +122,10 @@
         skyCanvas: null,
         skyCtx: null,
         glowSprites: null,
+        starSprites: null,
+        bulgeBaseCanvas: null,
+        bulgeBloomCanvas: null,
+        bulgeDrawSize: 0,
         angle: 0,
         raf: 0,
         running: false,
@@ -167,7 +183,7 @@
     }
 
     function getTargetFps() {
-        return isNarrowViewport() ? 24 : state.options.targetFps;
+        return isNarrowViewport() ? 15 : state.options.targetFps;
     }
 
     function pickGlowSpriteIndex(radius) {
@@ -201,14 +217,58 @@
         return { canvas: canvas, radius: radius };
     }
 
+    function buildParticleGlowSprite(rgbPrefix) {
+        const size = PARTICLE_GLOW_SIZE;
+        const radius = PARTICLE_GLOW_RADIUS;
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        const c = size * 0.5;
+        const gradient = ctx.createRadialGradient(c, c, 0, c, c, radius);
+        gradient.addColorStop(0, rgbPrefix + '0.32)');
+        gradient.addColorStop(0.25, rgbPrefix + '0.12)');
+        gradient.addColorStop(0.6, rgbPrefix + '0.035)');
+        gradient.addColorStop(1, rgbPrefix + '0)');
+        ctx.fillStyle = gradient;
+        ctx.beginPath();
+        ctx.arc(c, c, radius, 0, Math.PI * 2);
+        ctx.fill();
+        return canvas;
+    }
+
     function buildGlowSprites() {
-        const sprites = { field: [], halo: [] };
+        const sprites = {
+            field: [],
+            halo: [],
+            particleCore: buildParticleGlowSprite('rgba(255,232,195,'),
+            particleBrightWarm: buildParticleGlowSprite('rgba(255,240,220,'),
+            particleBrightCool: buildParticleGlowSprite('rgba(210,225,255,')
+        };
         for (let i = 0; i < GLOW_SPRITE_RADII.length; i++) {
             const radius = GLOW_SPRITE_RADII[i];
             sprites.field.push(buildGlowSpriteCanvas(radius, FIELD_GLOW_STOPS));
             sprites.halo.push(buildGlowSpriteCanvas(radius, HALO_GLOW_STOPS));
         }
         state.glowSprites = sprites;
+    }
+
+    function buildStarSprites() {
+        const sprites = [];
+        const size = STAR_SPRITE_SIZE;
+        const c = size * 0.5;
+        for (let i = 0; i < STAR_SPRITE_COLORS.length; i++) {
+            const canvas = document.createElement('canvas');
+            canvas.width = size;
+            canvas.height = size;
+            const ctx = canvas.getContext('2d');
+            ctx.fillStyle = STAR_SPRITE_COLORS[i];
+            ctx.beginPath();
+            ctx.arc(c, c, STAR_SPRITE_RADIUS, 0, Math.PI * 2);
+            ctx.fill();
+            sprites.push(canvas);
+        }
+        state.starSprites = sprites;
     }
 
     function drawGlowSprite(ctx, x, y, radius, kind, alpha) {
@@ -661,9 +721,13 @@
             let brightness = 0.22 + rand() * 0.4;
             let cr; let cg; let cb;
             let kind = 'disk';
+            let spriteIndex = 4;
+            let glowKind = '';
 
             if (inCore) {
                 kind = 'core';
+                spriteIndex = 0;
+                glowKind = 'particleCore';
                 size = 0.6 + rand() * 1.3;
                 brightness = 0.55 + rand() * 0.4;
                 cr = 255;
@@ -671,6 +735,7 @@
                 cb = Math.round(lerp(170, 220, rand()));
             } else if (outer && arm > 0.4) {
                 kind = 'arm-blue';
+                spriteIndex = 1;
                 size = 0.4 + rand() * 1.0;
                 brightness = 0.35 + rand() * 0.45;
                 cr = Math.round(lerp(145, 205, rand()));
@@ -682,6 +747,7 @@
                 brightness = 0.3 + rand() * 0.4;
                 // This inner-arm band shifts from blue-violet toward cream-white.
                 const warm = smoothstep(0.14, 0.48, r);
+                spriteIndex = warm >= 0.5 ? 2 : 3;
                 cr = Math.round(lerp(235, 255, warm));
                 cg = Math.round(lerp(200, 238, warm));
                 cb = Math.round(lerp(185, 220, warm));
@@ -690,6 +756,7 @@
                 cb = Math.round(lerp(cb, 235 + rand() * 20, 1 - warm));
             } else {
                 kind = 'halo';
+                spriteIndex = 4;
                 size = 0.25 + rand() * 0.5;
                 brightness = 0.1 + rand() * 0.22;
                 cr = Math.round(lerp(120, 170, rand()));
@@ -699,6 +766,7 @@
 
             if (rand() < 0.007) {
                 kind = 'bright';
+                glowKind = cr >= cb ? 'particleBrightWarm' : 'particleBrightCool';
                 size *= 2;
                 brightness = Math.min(1, brightness + 0.3);
             }
@@ -710,8 +778,9 @@
                 zAbs: Math.abs(z),
                 size: size,
                 brightness: brightness,
-                rgbaPrefix: 'rgba(' + cr + ',' + cg + ',' + cb + ',',
-                kind: kind
+                kind: kind,
+                spriteIndex: spriteIndex,
+                glowKind: glowKind
             });
         }
         return particles;
@@ -819,8 +888,9 @@
                 sy: 0,
                 size: particle.size,
                 brightness: particle.brightness,
-                rgbaPrefix: particle.rgbaPrefix,
                 kind: particle.kind,
+                spriteIndex: particle.spriteIndex,
+                glowKind: particle.glowKind,
                 zAbs: particle.zAbs,
                 particleIndex: i
             };
@@ -834,6 +904,8 @@
         state.haloStars = halo.stars;
         state.brightHalo = halo.bright;
         buildGlowSprites();
+        buildStarSprites();
+        buildBulgeCache();
         buildSkyCache();
         state.sortFrameCounter = 0;
     }
@@ -880,6 +952,10 @@
         state.haloStars = null;
         state.brightHalo = null;
         state.glowSprites = null;
+        state.starSprites = null;
+        state.bulgeBaseCanvas = null;
+        state.bulgeBloomCanvas = null;
+        state.bulgeDrawSize = 0;
         state.assetArea = 0;
         state.assetScale = 1;
         state.sortFrameCounter = 0;
@@ -918,6 +994,7 @@
         } else if (state.texture) {
             state.scale = Math.min(state.cssW, state.cssH) * state.options.scaleFactor;
             resyncFieldStarPositions();
+            buildBulgeCache();
             buildSkyCache();
         }
         return true;
@@ -1031,30 +1108,41 @@
         state.skyCtx = ctx;
     }
 
-    function paintBulgeContents(ctx, bx, by, s) {
+    function buildBulgeCache() {
+        const s = state.scale;
+        if (s <= 0) return;
+        const drawSize = Math.ceil(s * 1.6);
+        const pxSize = Math.max(1, Math.ceil(drawSize * BULGE_CACHE_SCALE));
+        const half = drawSize * 0.5;
         const rx = s * 0.29;
         const ry = s * 0.094 * (0.85 + state.squashY * 0.4);
         const barRot = (state.options.yawDeg * Math.PI) / 180;
 
-        softEllipse(ctx, bx, by, s * 0.34, s * 0.072, barRot, BULGE_BAR_STOPS);
+        const baseCanvas = document.createElement('canvas');
+        baseCanvas.width = pxSize;
+        baseCanvas.height = pxSize;
+        const baseCtx = baseCanvas.getContext('2d');
+        baseCtx.setTransform(BULGE_CACHE_SCALE, 0, 0, BULGE_CACHE_SCALE, 0, 0);
+
+        softEllipse(baseCtx, half, half, s * 0.34, s * 0.072, barRot, BULGE_BAR_STOPS);
         const barLobeSep = s * 0.10;
         const brx = s * 0.13;
         const bry = s * 0.07;
         const bcos = Math.cos(barRot);
         const bsin = Math.sin(barRot);
         softEllipse(
-            ctx,
-            bx + barLobeSep * bcos,
-            by + barLobeSep * bsin,
+            baseCtx,
+            half + barLobeSep * bcos,
+            half + barLobeSep * bsin,
             brx,
             bry,
             barRot,
             BULGE_SIDE_STOPS
         );
         softEllipse(
-            ctx,
-            bx - barLobeSep * bcos,
-            by - barLobeSep * bsin,
+            baseCtx,
+            half - barLobeSep * bcos,
+            half - barLobeSep * bsin,
             brx,
             bry,
             barRot,
@@ -1064,9 +1152,9 @@
         for (let i = 0; i < BULGE_LOBES.length; i++) {
             const L = BULGE_LOBES[i];
             softEllipse(
-                ctx,
-                bx + L.dx * s,
-                by + L.dy * s,
+                baseCtx,
+                half + L.dx * s,
+                half + L.dy * s,
                 rx * 2.4 * L.sx,
                 ry * 2.6 * L.sy,
                 L.rot,
@@ -1074,19 +1162,26 @@
             );
         }
 
-        ctx.save();
-        ctx.globalCompositeOperation = 'lighter';
-        softEllipse(ctx, bx, by, rx * 1.25, ry * 1.35, -0.28, BULGE_OUTER_STOPS);
+        const bloomCanvas = document.createElement('canvas');
+        bloomCanvas.width = pxSize;
+        bloomCanvas.height = pxSize;
+        const bloomCtx = bloomCanvas.getContext('2d');
+        bloomCtx.setTransform(BULGE_CACHE_SCALE, 0, 0, BULGE_CACHE_SCALE, 0, 0);
+        bloomCtx.globalCompositeOperation = 'lighter';
+        softEllipse(bloomCtx, half, half, rx * 1.25, ry * 1.35, -0.28, BULGE_OUTER_STOPS);
         softEllipse(
-            ctx,
-            bx + s * 0.01,
-            by - s * 0.005,
+            bloomCtx,
+            half + s * 0.01,
+            half - s * 0.005,
             rx * 0.42,
             ry * 0.45,
             -0.2,
             BULGE_INNER_STOPS
         );
-        ctx.restore();
+
+        state.bulgeBaseCanvas = baseCanvas;
+        state.bulgeBloomCanvas = bloomCanvas;
+        state.bulgeDrawSize = drawSize;
     }
 
     function softRadial(ctx, x, y, r1, stops) {
@@ -1100,26 +1195,12 @@
         ctx.fill();
     }
 
-    function drawParticleGlow(ctx, particle, radius, alpha) {
-        // Per-particle radial glow (core/bright stars). Color matches the star;
-        // not sprite-baked, so overlapping cores still read as continuous bloom.
-        const gradient = ctx.createRadialGradient(
-            particle.sx,
-            particle.sy,
-            0,
-            particle.sx,
-            particle.sy,
-            radius
-        );
-        const color = particle.rgbaPrefix;
-        gradient.addColorStop(0, color + (alpha * 0.32) + ')');
-        gradient.addColorStop(0.25, color + (alpha * 0.12) + ')');
-        gradient.addColorStop(0.6, color + (alpha * 0.035) + ')');
-        gradient.addColorStop(1, color + '0)');
-        ctx.fillStyle = gradient;
-        ctx.beginPath();
-        ctx.arc(particle.sx, particle.sy, radius, 0, Math.PI * 2);
-        ctx.fill();
+    function drawParticleGlowSprite(ctx, particle, radius, alpha) {
+        const sprite = state.glowSprites && state.glowSprites[particle.glowKind];
+        if (!sprite) return;
+        const half = radius * (PARTICLE_GLOW_SIZE * 0.5 / PARTICLE_GLOW_RADIUS);
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(sprite, particle.sx - half, particle.sy - half, half * 2, half * 2);
     }
 
     function softEllipse(ctx, x, y, rx, ry, rot, stops) {
@@ -1184,16 +1265,21 @@
     }
 
     function drawBulge(ctx, cx, cy, s, cosA, sinA) {
+        if (!state.bulgeBaseCanvas || !state.bulgeBloomCanvas) return;
         const p = projectInto(state.projectionScratch, 0.035, -0.02, 0.002, cosA, sinA);
         const bx = cx + p.x * s;
         const by = cy + p.y * s * 0.9;
+        const drawSize = state.bulgeDrawSize;
+        const half = drawSize * 0.5;
 
-        // Live draw preserves lighter-composited bloom blending with disk layers.
+        // Draw pre-baked base and lighter-composited bloom caches rotated with the disk.
         ctx.save();
+        ctx.globalAlpha = 1;
         ctx.translate(bx, by);
         ctx.rotate(state.angle);
-        ctx.translate(-bx, -by);
-        paintBulgeContents(ctx, bx, by, s);
+        ctx.drawImage(state.bulgeBaseCanvas, -half, -half, drawSize, drawSize);
+        ctx.globalCompositeOperation = 'lighter';
+        ctx.drawImage(state.bulgeBloomCanvas, -half, -half, drawSize, drawSize);
         ctx.restore();
     }
 
@@ -1275,6 +1361,8 @@
         const staticItems = state.staticItems;
 
         // 3. Merge the depth-sorted slices, bulge, and stars into one draw pass.
+        const starSprites = state.starSprites;
+        const starSpriteRatio = (STAR_SPRITE_SIZE * 0.5) / STAR_SPRITE_RADIUS;
         let pIdx = 0;
         let sIdx = 0;
         const numParticles = projected.length;
@@ -1285,6 +1373,7 @@
 
             if (nextIsStatic) {
                 const item = staticItems[sIdx++];
+                ctx.globalAlpha = 1;
                 if (item.type === 'slice') {
                     drawGalaxySlice(ctx, cx, cy, s, state.angle, item.z, item.opacity, item.scale);
                 } else if (item.type === 'bulge') {
@@ -1298,19 +1387,26 @@
                 const alpha = clamp(p.brightness * depthFade * 0.75, 0.03, 0.9);
                 const radius = p.size * (0.6 + depthFade * 0.5) * thick;
 
-                if (p.kind === 'bright' || p.kind === 'core') {
-                    drawParticleGlow(ctx, p, radius * 5, alpha);
+                if (p.glowKind) {
+                    drawParticleGlowSprite(ctx, p, radius * 5, alpha);
                     if (p.kind === 'bright') {
+                        ctx.globalAlpha = 1;
                         drawSpike(ctx, p.sx, p.sy, radius * 3.2, alpha * 0.35);
                     }
                 }
 
-                ctx.beginPath();
-                ctx.fillStyle = p.rgbaPrefix + alpha + ')';
-                ctx.arc(p.sx, p.sy, radius, 0, Math.PI * 2);
-                ctx.fill();
+                const drawR = radius * starSpriteRatio;
+                ctx.globalAlpha = alpha;
+                ctx.drawImage(
+                    starSprites[p.spriteIndex],
+                    p.sx - drawR,
+                    p.sy - drawR,
+                    drawR * 2,
+                    drawR * 2
+                );
             }
         }
+        ctx.globalAlpha = 1;
 
         state.raf = global.requestAnimationFrame(frame);
     }

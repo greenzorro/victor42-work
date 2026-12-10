@@ -14,12 +14,11 @@
 
     const DEFAULTS = {
         targetFps: 24,
-        dprCap: 1.5,
+        dprCap: 1.0,
         textureWidth: 1000,
         textureHeight: 900,
         seed: 20260720,
         shadowColor: '#26342e',
-        shadowOpacity: 0.14,
         windStrength: 1.35,
         verticalStretch: 1.4,
         minDisplayWidth: 520,
@@ -32,6 +31,7 @@
     const LAYER_SPECS = [
         {
             blur: 22,
+            texScale: 0.35,
             phase: 0.2,
             rotationDeg: 1.1,
             shiftX: 6,
@@ -41,6 +41,7 @@
         },
         {
             blur: 12.5,
+            texScale: 0.5,
             phase: 2.1,
             rotationDeg: 2,
             shiftX: 11,
@@ -50,6 +51,7 @@
         },
         {
             blur: 6.5,
+            texScale: 0.7,
             phase: 4.4,
             rotationDeg: 3,
             shiftX: 17,
@@ -135,8 +137,6 @@
     const state = {
         canvas: null,
         ctx: null,
-        maskCanvas: null,
-        maskCtx: null,
         layers: null,
         raf: 0,
         running: false,
@@ -474,15 +474,20 @@
     function buildLayerTextures(layerIndex) {
         const width = state.options.textureWidth;
         const height = state.options.textureHeight;
+        const layerSpec = LAYER_SPECS[layerIndex];
+        const texScale = layerSpec.texScale || 1;
+        const texW = Math.round(width * texScale);
+        const texH = Math.round(height * texScale);
         const layout = LAYER_LAYOUTS[layerIndex];
         const random = mulberry32(state.options.seed + layerIndex * 7919);
         const clusters = buildCanopyClusters(layerIndex, random);
         const textures = [];
 
         for (let groupIndex = 0; groupIndex < GROUP_MOTION.length; groupIndex++) {
-            const raw = createCanvas(width, height);
+            const raw = createCanvas(texW, texH);
             const ctx = raw.getContext('2d');
 
+            ctx.scale(texScale, texScale);
             ctx.fillStyle = state.options.shadowColor;
             ctx.strokeStyle = state.options.shadowColor;
             ctx.lineCap = 'round';
@@ -505,8 +510,8 @@
                 }
             }
 
-            const texture = blurTexture(raw, LAYER_SPECS[layerIndex].blur);
-            applyEdgeFade(texture.getContext('2d'), width, height);
+            const texture = blurTexture(raw, layerSpec.blur * texScale);
+            applyEdgeFade(texture.getContext('2d'), texW, texH);
             textures.push({
                 texture: texture,
                 spec: buildMotionSpec(layerIndex, groupIndex),
@@ -583,19 +588,12 @@
         state.canvas.style.width = cssW + 'px';
         state.canvas.style.height = cssH + 'px';
         state.ctx = state.canvas.getContext('2d');
-        if (!state.maskCanvas) {
-            state.maskCanvas = createCanvas(state.canvas.width, state.canvas.height);
-        } else {
-            state.maskCanvas.width = state.canvas.width;
-            state.maskCanvas.height = state.canvas.height;
-        }
-        state.maskCtx = state.maskCanvas.getContext('2d');
         ensureLayers();
         syncSpringsToWind(state.elapsed);
     }
 
     function needsResize() {
-        if (!state.canvas || !state.ctx || !state.maskCanvas || !state.maskCtx || !state.layers) return true;
+        if (!state.canvas || !state.ctx || !state.layers) return true;
         const cssW = global.innerWidth;
         const cssH = global.innerHeight;
         const dpr = Math.min(global.devicePixelRatio || 1, state.options.dprCap);
@@ -603,9 +601,7 @@
             || state.cssH !== cssH
             || state.dpr !== dpr
             || state.canvas.width !== Math.round(cssW * dpr)
-            || state.canvas.height !== Math.round(cssH * dpr)
-            || state.maskCanvas.width !== state.canvas.width
-            || state.maskCanvas.height !== state.canvas.height;
+            || state.canvas.height !== Math.round(cssH * dpr);
     }
 
     function getPlacement() {
@@ -655,15 +651,17 @@
     }
 
     function draw(time, dt) {
-        if (!state.ctx || !state.maskCtx || !state.layers) return;
+        if (!state.ctx || !state.layers) return;
         const ctx = state.ctx;
-        const maskCtx = state.maskCtx;
         const dpr = state.dpr;
         const placement = getPlacement();
+        const texW = state.options.textureWidth;
+        const texH = state.options.textureHeight;
 
-        maskCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        maskCtx.clearRect(0, 0, state.cssW, state.cssH);
-        maskCtx.globalCompositeOperation = 'source-over';
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        ctx.clearRect(0, 0, state.cssW, state.cssH);
+        ctx.globalCompositeOperation = 'source-over';
+        ctx.globalAlpha = 1;
 
         for (let i = 0; i < state.layers.length; i++) {
             const layer = state.layers[i];
@@ -681,26 +679,19 @@
             const pivotY = placement.y + spec.pivotY * placement.scaleY;
             const rotation = toRadians(spec.rotationDeg * displacement);
 
-            maskCtx.save();
-            maskCtx.globalAlpha = 1;
-            maskCtx.translate(
+            ctx.save();
+            ctx.translate(
                 pivotX + spec.shiftX * displacement,
                 pivotY + spec.shiftY * displacement
             );
             // Project after branch rotation so the elongation direction remains
             // fixed to the page instead of rotating with each branch group.
-            maskCtx.scale(placement.scale, placement.scaleY);
-            maskCtx.rotate(rotation);
-            maskCtx.translate(-spec.pivotX, -spec.pivotY);
-            maskCtx.drawImage(layer.texture, 0, 0);
-            maskCtx.restore();
+            ctx.scale(placement.scale, placement.scaleY);
+            ctx.rotate(rotation);
+            ctx.translate(-spec.pivotX, -spec.pivotY);
+            ctx.drawImage(layer.texture, 0, 0, texW, texH);
+            ctx.restore();
         }
-
-        ctx.setTransform(1, 0, 0, 1, 0, 0);
-        ctx.clearRect(0, 0, state.canvas.width, state.canvas.height);
-        ctx.globalAlpha = state.options.shadowOpacity;
-        ctx.drawImage(state.maskCanvas, 0, 0);
-        ctx.globalAlpha = 1;
     }
 
     function frame(ts) {
@@ -759,10 +750,6 @@
         if (clear && state.ctx && state.canvas) {
             state.ctx.setTransform(1, 0, 0, 1, 0, 0);
             state.ctx.clearRect(0, 0, state.canvas.width, state.canvas.height);
-        }
-        if (clear && state.maskCtx && state.maskCanvas) {
-            state.maskCtx.setTransform(1, 0, 0, 1, 0, 0);
-            state.maskCtx.clearRect(0, 0, state.maskCanvas.width, state.maskCanvas.height);
         }
     }
 
@@ -857,8 +844,6 @@
             state.motionQuery = null;
             state.canvas = null;
             state.ctx = null;
-            state.maskCanvas = null;
-            state.maskCtx = null;
             invalidateLayers();
         }
     };

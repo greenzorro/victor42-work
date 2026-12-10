@@ -185,7 +185,7 @@ a {
 }
 
 .background-canvas--light {
-    opacity: 1;
+    opacity: 0.14;
 }
 
 [data-theme="dark"] .background-canvas--light {
@@ -198,7 +198,7 @@ a {
 
 @media (max-width: 640px) {
     .background-canvas--light {
-        opacity: 0.82;
+        opacity: 0.115;
     }
 }
 
