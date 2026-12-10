@@ -56,10 +56,23 @@
       },
       "url": "https://github.com/agent-vik/about-me",
       "description": {
-        "zh": "独立的可插拔式记忆系统，能在 Claude Code/Manus/Minimax/Jules 等多种 Agent 产品中加载，谁加载，谁就变成它。",
+        "zh": "独立的可插拔式记忆系统，能在 Gemini、Grok bot、豆包等多种 Agent 产品中加载，谁加载，谁就变成它。",
         "en": "A pluggable memory system for AI Agents. Whoever loads it, inherits its identity and context."
       },
       "image": "assets/images/Agent%E8%AE%B0%E5%BF%86%E7%B3%BB%E7%BB%9F.webp"
+    },
+    {
+      "emoji": "🌌",
+      "name": {
+        "zh": "Agent 聊天室",
+        "en": "Agent Chatroom"
+      },
+      "url": "https://github.com/greenzorro/open-agent-chatroom",
+      "description": {
+        "zh": "和 AI 聊出有价值的想法，留在网页端早晚被刷掉或丢失。这个仓库把重要长聊存成 Markdown，按日期记实录、按话题理卡片，换模型换平台都带得走。",
+        "en": "Good chats with AI get buried or lost in web UIs. This repo saves them as plain Markdown (dated logs and topic cards), so your conversations stay yours across models and platforms."
+      },
+      "image": "assets/images/Agent%E8%81%8A%E5%A4%A9%E5%AE%A4.webp"
     },
     {
       "emoji": "✅",
@@ -70,7 +83,7 @@
       "url": "https://github.com/greenzorro/project-manager",
       "description": {
         "zh": "个人需求管理系统，原生为AI Agent打造。存需求、排日程、记录产出，自动生成日历和仪表盘，跟AI聊着天就把活理清了。",
-        "en": "A personal project management system built for AI agents. Store requirements, track schedules, log deliverables, and auto-generate dashboards — all through natural conversation."
+        "en": "A personal project management system built for AI agents. Store requirements, track schedules, log deliverables, and auto-generate dashboards, all through natural conversation."
       },
       "image": "assets/images/AI%E4%BB%BB%E5%8A%A1%E7%AE%A1%E7%90%86%E7%B3%BB%E7%BB%9F.webp"
     },
@@ -109,7 +122,7 @@
       "url": "https://skills.victor42.work/",
       "description": {
         "zh": "给 AI Agent 用的能力包：读诗、任务交接、文件处理等。每个 skill 有独立安装页，把链接丢给你的 AI 即可安装。",
-        "en": "Capability packs for AI agents — poetry reading, task handoff, file toolkit, and more. Share a link; your agent installs it."
+        "en": "Capability packs for AI agents: poetry reading, task handoff, file toolkit, and more. Share a link; your agent installs it."
       }
     },
     {
@@ -121,7 +134,7 @@
       "url": "https://llm-price.victor42.work/",
       "description": {
         "zh": "选模型时总要翻一堆官方定价页，干脆自己画了张图：输入输出左右对比，缓存折扣一眼可见，比对着表格看数字想象直观多了。",
-        "en": "Tired of digging through official pricing pages, I drew the numbers instead — input and output side by side, cache discounts at a glance. More intuitive than staring at a table and trying to picture the numbers."
+        "en": "Tired of digging through official pricing pages, I drew the numbers instead: input and output side by side, cache discounts at a glance. More intuitive than staring at a table and trying to picture the numbers."
       }
     },
     {
@@ -133,7 +146,7 @@
       "url": "https://qvokpfxqsh.feishu.cn/wiki/G8OywdlWji0H31kJ0KwciaJ8nAd",
       "description": {
         "zh": "自制一些Excel模板，用于计算出门时间、医院排队、家庭现金流等，会持续补充新品。毕竟，我可是Excel狂魔啊。",
-        "en": "A collection of Excel templates for life's logistics—departure times, hospital queues, and family finance. More coming soon from an unrepentant Excel nerd."
+        "en": "A collection of Excel templates for life's logistics: departure times, hospital queues, and family finance. More coming soon from an unrepentant Excel nerd."
       }
     },
     {
@@ -211,13 +224,13 @@
     {
       "emoji": "📜",
       "name": {
-        "zh": "Google Apps Script工具集",
-        "en": "Google Apps Script Powerpack"
+        "zh": "Google Apps Script",
+        "en": "Google Apps Script"
       },
       "url": "https://github.com/greenzorro/google-apps-scripts",
       "description": {
-        "zh": "自用的 Google Apps Script 工具集：日历监控、邮件归档、文件清理、表格操作等，还附带一套完整的RSS每日新闻采集和AI总结系统。",
-        "en": "My Swiss Army knife for Google Apps Script: automates calendar, email, and files, plus an AI-powered RSS news digest."
+        "zh": "自用的 Google Apps Script 工具集：日历监控、邮件归档、文件清理、表格操作等，还附带一套完整的RSS每日新闻采集、AI总结和TTS语音合成系统。",
+        "en": "My Swiss Army knife for Google Apps Script: automates calendar, email, and files, plus an AI-powered RSS news digest with TTS audio."
       }
     },
     {
@@ -313,7 +326,7 @@
       "url": "https://uncountable.victor42.work/",
       "description": {
         "zh": "博物馆级互动展品：六个展厅，从伽利略悖论到康托对角线证明，亲手发现无穷不止一种。",
-        "en": "A museum-grade interactive exhibit: six galleries from Galileo's paradox to Cantor's diagonal argument — discover that infinity comes in more than one size."
+        "en": "A museum-grade interactive exhibit: six galleries from Galileo's paradox to Cantor's diagonal argument, letting you discover that infinity comes in more than one size."
       }
     },
     {
