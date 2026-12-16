@@ -186,6 +186,18 @@
       }
     },
     {
+      "emoji": "✂️",
+      "name": {
+        "zh": "纸模工坊",
+        "en": "Papercraft Workshop"
+      },
+      "url": "https://papercraft.victor42.work/",
+      "description": {
+        "zh": "用代码生成的 1:1 纸模图纸，A4 纸打印出来，自己剪裁、折叠、粘贴，还能动手涂色。",
+        "en": "Code-generated 1:1 papercraft templates for A4 paper. Print, cut, fold, glue, and color them by hand."
+      }
+    },
+    {
       "emoji": "📝",
       "name": {
         "zh": "编辑器MD图文混排助手",

@@ -5,8 +5,8 @@
  */
 
 const SITE_ORIGIN = 'https://victor42.work';
-const SITE_DATE_MODIFIED = '2026-12-10';
-const DATA_URL = './data.json?v=20261210';
+const SITE_DATE_MODIFIED = '2026-12-16';
+const DATA_URL = './data.json?v=20261216';
 
 const UI_TEXT = {
     zh: {
